@@ -126,6 +126,11 @@ those that are deployed already are skipped. Copy `.env.example` to `.env`, fill
 `VERIFIER` names a verifier that is deployed already, such as Kohaku's on Sepolia
 (`0x328C56D41FeEA925c718D1ebBEDd5481E363de9C`), in place of deploying the one of this build.
 
+## Acknowledgements
+
+- **[ETHFALCON](https://github.com/ZKNoxHQ/ETHFALCON)**, of ZKNOX: the Falcon-512 verifier with a Keccak-based hash-to-point, and its reference signer.
+- **The [Safe passkey module](https://github.com/safe-fndn/safe-modules/tree/main/modules/passkey)**, of Safe: the signer proxy, singleton, factory and shared signer that these contracts follow.
+
 ## License
 
 LGPL-3.0, as the Safe passkey module that the contracts follow. The ETHFALCON verifier is under the MIT license.
