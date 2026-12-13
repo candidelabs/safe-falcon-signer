@@ -68,12 +68,8 @@ Nearly all of it is the verifier: it is what a precompile would remove.
 
 ## Limits
 
-- The verifier is 1.35 million gas a signature, some 16 times a leanSPHINCS verification. These signers are worth
-  their cost only if a Falcon precompile arrives.
 - A hash of 32 bytes is what a Safe gives its owners to sign, so collisions are bound by 128 bits whatever the
   signature scheme.
-- Bundlers trace the validation of every operation. Tracing this one with geth's JavaScript tracer takes about 5
-  seconds, which is geth's default timeout for a trace (see the bundler tests).
 - The contracts must not be built with the compiler's IR pipeline (`via_ir`): the GAS opcode of the call to the
   verifier is then no longer the instruction before the call, and bundlers refuse the user operations (ERC-7562,
   OP-012). The bundler tests check the build.
@@ -99,10 +95,6 @@ sends user operations of Safes to the [Voltaire](https://github.com/candidelabs/
 geth chain. The bundler is not in its `--unsafe` mode: it checks the validation rules of ERC-7562 on every
 operation. It includes the operation that creates a Safe owned by a signer that exists, the one that follows, and
 the one that creates a Safe owned by the shared signer; it refuses the one of a Safe whose signer does not exist yet.
-
-`run.sh` changes one line of Voltaire v3.1.3 in the container before the tests: it names no timeout for its trace of
-the validation, so geth stops it after 5 seconds, which a Falcon verification sometimes takes. The trace is given 60
-seconds.
 
 ## Signing
 
