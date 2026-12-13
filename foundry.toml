@@ -1,0 +1,38 @@
+[profile.default]
+src = "contracts"
+test = "test"
+script = "script"
+out = "build/out"
+cache_path = "build/cache"
+broadcast = "build/broadcast"
+libs = ["lib"]
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "ETHFALCON/=lib/ETHFALCON/src/",
+    "InterfaceVerifier/=lib/ETHFALCON/lib/InterfaceVerifier/src/",
+    "sstore2/=lib/ETHFALCON/lib/sstore2/contracts/",
+]
+solc = "0.8.30"
+optimizer = true
+optimizer_runs = 10000
+# Not `via_ir`: with it, the GAS opcode of the call to the verifier is no longer the instruction before the call,
+# which the validation rules of ERC-4337 forbid (ERC-7562, OP-012). test/bundler/run.sh checks it.
+evm_version = "cancun"
+# the sources of the verifier (lib/) have warnings of the compiler
+ignored_warnings_from = ["lib/"]
+# the tests sign with the Python reference of ETHFALCON (script/falcon.py)
+ffi = true
+fs_permissions = [{ access = "read", path = "./test/fixtures" }, { access = "read-write", path = "./build/bundler" }]
+
+[lint]
+# Notes of the linter that are left as they are: the Keccak-256 of ABI-encoded data and the modifier of the shared
+# signer are written as in the Safe passkey module, which these contracts follow; and the tests read their fixtures
+# and sign with the Python signer, and the scripts of the bundler tests write their files, with the cheatcodes meant
+# for that.
+exclude_lints = ["asm-keccak256", "unwrapped-modifier-logic", "unsafe-cheatcode"]
+
+[fuzz]
+runs = 64
+
+[fmt]
+line_length = 140
